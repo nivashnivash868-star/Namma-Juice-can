@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+:root {
+  --cream: #f2ece1;
+  --cream-2: #e7dfd0;
+  --ink: #16120e;
+  --ink-70: rgba(22, 18, 14, 0.7);
+  --ink-45: rgba(22, 18, 14, 0.45);
+  --ink-15: rgba(22, 18, 14, 0.15);
+  --accent: #d23a22;
+  --deep: #48100a;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-inter-tight), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  min-height: 100svh;
+}
+
+/* Film grain overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-anybody), sans-serif;
+  font-variation-settings: "wdth" var(--wdth, 100), "wght" var(--wght, 900);
+}
+
+.font-serif-italic {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-style: italic;
+}
+
+.font-logo {
+  font-family: var(--font-fredoka), sans-serif;
+}
+
+.font-brush {
+  font-family: var(--font-sedgwick), cursive;
+}
+
+.stretch-type {
+  transform: skewY(var(--scroll-skew, 0deg));
+  font-variation-settings: "wdth" calc(var(--base-wdth, 100) + var(--scroll-stretch, 0)), "wght" var(--wght, 900);
+  will-change: transform;
+}
+
+/* Ink textured mask for giant display words */
+.ink-mask {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 18 -3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 18 -3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Stage sticky architecture */
+.stage-section {
+  position: relative;
+  width: 100%;
+}
+
+.stage-back {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.stage-front {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  margin-top: -100svh;
+  overflow: hidden;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.stage-front a,
+.stage-front button,
+.stage-front input,
+.stage-front [data-interactive="true"] {
+  pointer-events: auto;
+}
+
+/* Single fixed WebGL canvas sits between back (z:1) and front (z:20) */
+.webgl-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100svh;
+  z-index: 10;
+  pointer-events: none !important;
+}
+
+.webgl-stage * {
+  pointer-events: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stretch-type {
+    transform: none !important;
+  }
+}
