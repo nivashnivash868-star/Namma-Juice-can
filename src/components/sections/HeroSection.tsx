@@ -220,8 +220,7 @@ export function HeroSection() {
           style={{
             fontSize: "clamp(4.4rem, 17vw, 15.5rem)",
             maxWidth: "90vw",
-            filter: isSliding ? "blur(3px)" : "none",
-            transform: isSliding ? "scaleX(1.18)" : "scaleX(1)",
+            transform: isSliding ? "scaleX(1.12)" : "scaleX(1)",
           }}
         >
           {beer.name}
